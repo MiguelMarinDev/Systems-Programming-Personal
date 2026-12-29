@@ -7,6 +7,11 @@ int main(int argc, char *argv[]){
         }
         fputs(argv[i], stdout); 
     }
-    printf("\n");
+    putchar('\n');
+
+    if(fflush(stdout) == EOF || ferror(stdout)){
+        perror("say: write error");
+        return 1;
+    }
     return 0;
 }
